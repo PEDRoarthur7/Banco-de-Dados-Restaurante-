@@ -1,0 +1,58 @@
+ PROJETO FINAL BANCO DE DADOS I
+ Tema: Controle de pedidos de Restaurante
+ Aluno: Pedro Arthur Silva Everton    Prontuário: BI3033066
+
+1. AMBIENTE UTILIZADO
+   - PostgreSQL 16 (scripts testados no 16.15)
+   - Ferramenta cliente: psql
+   - Diagramas feito com brModelo web e dbdiagram.io
+
+2. CONTEÚDO DA PASTA
+   relatorio.pdf              Relatório completo do projeto
+   diagramas/                 DER conceitual e modelo físico (PDF)
+   01_estrutura.sql           Criação das tabelas e restrições
+   02_alteracoes.sql          Alterações estruturais (ALTER TABLE)
+   03_dados.sql               Carga inicial de dados fictícios
+   04_consultas.sql           12 consultas (Q01 a Q12) comentadas
+   05_manipulacao.sql         UPDATE/DELETE com consultas de conferência
+   06_testes_integridade.sql  Testes intencionalmente inválidos
+   99_limpeza.sql             Exclusão opcional das tabelas (DESTRUTIVO)
+
+3. CRIAÇÃO E CONEXÃO AO BANCO
+   no psql:  CREATE DATABASE restaurante;
+   No psql:  \c restaurante
+
+4. ORDEM DE EXECUÇÃO (abrir cada arquivo no Query Tool e executar com F5)
+   a) 01_estrutura.sql
+   b) 02_alteracoes.sql      (executar UMA ÚNICA VEZ)
+   c) 03_dados.sql
+   d) 04_consultas.sql       (sobre a carga inicial - ver item 5)
+   e) 05_manipulacao.sql
+   f) 06_testes_integridade.sql - SEPARADAMENTE, um bloco por vez
+      (selecione o bloco BEGIN ... ROLLBACK e execute). Cada teste deve
+      gerar ERRO; o ROLLBACK mantém a base intacta.
+   O arquivo 99_limpeza.sql NÃO faz parte da execução normal.
+
+   Pelo psql, a sequência equivalente é:
+     psql -d restaurante -f 01_estrutura.sql
+     psql -d restaurante -f 02_alteracoes.sql
+     psql -d restaurante -f 03_dados.sql
+     psql -d restaurante -f 04_consultas.sql
+     psql -d restaurante -f 05_manipulacao.sql
+
+5. ESTADO DE REFERÊNCIA DAS CONSULTAS
+   As consultas Q01 a Q12 (04_consultas.sql) devem ser executadas logo
+   após o 03_dados.sql, ANTES do 05_manipulacao.sql. Os resultados
+   registrados no relatório correspondem a esse estado. Depois do 05,
+   alguns resultados mudam (ex.: pedido 9 deixa de estar aberto, preços
+   das bebidas são reajustados e o pedido 6 é excluído).
+
+6. COMO REINICIAR O PROJETO
+   a) Executar 99_limpeza.sql (apaga todas as tabelas - SOMENTE no banco
+      de testes "restaurante");
+   b) Executar novamente 01, 02 e 03 -> a base volta ao estado de referência.
+   Alternativa: DROP DATABASE restaurante; CREATE DATABASE restaurante;
+   e repetir a ordem do item 4.
+
+7. OBSERVAÇÃO
+   As mensagens de erro dos testes podem aparecer em português.
